@@ -3,7 +3,9 @@ using namespace std;
 
 int main()
 {
-	int n = 153;
+	int n ;
+	cout<<"Enter a number : ";
+	cin>>n;
 	int temp = n;
 	int p = 0;
 
