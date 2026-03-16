@@ -1,23 +1,26 @@
-past_calculations =[];
+past_calculations =[]; #Calculations are empty before filled by user
+#Defining Addition
 def add(a,b):
  return a+b;
- 
+#Defining Subtraction
 def subtract(a,b):
  return a-b;
- 
+#Defining Multiplication
 def multiply (a,b):
  return a*b;
+#Defining Division
 def divide(a,b):
  try:
  return a/b
  except Exception as e:
  print(e)
+#Defining Exponentiation
 def power(a,b):
  return a**b
- 
+#Defining Remainder
 def remainder(a,b):
  return a%b
- 
+#History determined through previously entered inputs
 def history():
  if past_calculations:
  for index,calc in enumerate(past_calculations):
@@ -25,7 +28,7 @@ def history():
  else:
  print("No past calculations to show");
  return 0;
- 
+#Certain characters
 def select_op(choice):
  if (choice == '?'):
  return history() 
@@ -35,20 +38,20 @@ def select_op(choice):
  return 0
  elif (choice in ('+','-','*','/','^','%')):
  while (True):
- num1s = str(input("Enter first number: "))
+ num1s = str(input("Enter first number: ")) #First number is asked
  print(num1s)
  if num1s.endswith('$'):
  return 0;
  if num1s.endswith('#'):
  return -1;
- 
+ #Number is determined invalid
  try:
  num1 = float(num1s)
  break;
  except:
  print("Not a valid number,please enter again")
  continue
- 
+ #Second number inputted
  while (True):
  num2s = str(input("Enter second number: "))
  print(num2s)
@@ -62,7 +65,7 @@ def select_op(choice):
  except:
  print("Not a valid number,please enter again")
  continue
- 
+ #Operations
  result = 0.0
  last_calculation = ""
  if choice == '+':
@@ -79,13 +82,13 @@ def select_op(choice):
  result = remainder(num1, num2);
  else:
  print("Something Went Wrong"); 
- 
+ #Last Calculation Determination
  last_calculation = "{0} {1} {2} = {3}".format(num1, choice, num2, result) 
  print(last_calculation )
  past_calculations.append(last_calculation);
  else:
  print("Unrecognized operation")
- 
+#options printed
 while True:
  print("Select operation.")
  print("1.Add : + ")
